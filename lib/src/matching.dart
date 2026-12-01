@@ -632,21 +632,14 @@ class matching {
     _regexen ??= REGEXEN;
     final List<PasswordMatch> matches = [];
     _regexen.forEach((name, regex) {
-      int last_index = 0;
-
-      while (last_index < password.length) {
-        final pattern = password.substring(last_index);
-        final rx_match = regex.firstMatch(pattern);
-        if (rx_match == null) {
-          break;
-        }
-        String? token = rx_match.group(0);
-        last_index = rx_match.start + rx_match.group(0)!.length - 1;
+      // Non-overlapping matches over the whole password, with i and j as
+      // indexes into it, like upstream's global `regex.exec` loop.
+      for (final rx_match in regex.allMatches(password)) {
         matches.add(PasswordMatch()
           ..pattern = 'regex'
-          ..token = token
+          ..token = rx_match.group(0)
           ..i = rx_match.start
-          ..j = rx_match.start + rx_match.group(0)!.length - 1
+          ..j = rx_match.end - 1
           ..regex_name = name
           ..regex_match = rx_match);
       }

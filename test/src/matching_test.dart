@@ -773,6 +773,25 @@ void main() {
         'regex_name': [name]
       });
     }
+
+    // Two recent years back to back used to loop forever.
+    for (final (password, first, second, i1, i2) in [
+      ('19851985', '1985', '1985', 0, 4),
+      ('19901991', '1990', '1991', 0, 4),
+      ('ab1990cd2005', '1990', '2005', 2, 8),
+    ]) {
+      final matches = matching.regex_match(password);
+      final msg = "matches every recent year in ${password} at its own index";
+      check_matches(msg, matches, 'regex', [
+        first,
+        second
+      ], [
+        [i1, i1 + 3],
+        [i2, i2 + 3]
+      ], {
+        'regex_name': ['recent_year', 'recent_year']
+      });
+    }
   });
 
   test('date matching', () {
