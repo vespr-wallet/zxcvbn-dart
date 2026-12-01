@@ -774,7 +774,7 @@ void main() {
       });
     }
 
-    // Two recent years back to back used to loop forever.
+    // A password with two recent years used to loop forever.
     for (final (password, first, second, i1, i2) in [
       ('19851985', '1985', '1985', 0, 4),
       ('19901991', '1990', '1991', 0, 4),
