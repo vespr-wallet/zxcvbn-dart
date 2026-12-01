@@ -209,6 +209,11 @@ class scoring {
     // constructing the final optimal match sequence.
     final unwind = (n) {
       final List<PasswordMatch> optimal_match_sequence = [];
+      // corner: an empty password has no matches, like upstream, where the
+      // loop over the missing optimal.g[-1] does nothing.
+      if (n == 0) {
+        return optimal_match_sequence;
+      }
       var k = n - 1;
       // find the final best sequence length and score
       dynamic l = null;
