@@ -1,3 +1,7 @@
+# 1.0.3
+
+- Fixed: `Zxcvbn().evaluate('')` returns a result instead of throwing a `RangeError`: score 0, 1 guess (`guesses_log10` 0), an empty match sequence and the default feedback, as upstream zxcvbn.js does for an empty password. Other passwords score as before.
+
 # 1.0.2
 
 - Fixed: `Zxcvbn().evaluate` no longer loops forever and runs out of memory on a password that contains two recent years (1900 to 2019), such as "19851985", "1999-2000" or "born1990in2005". The recent-year matcher computed its next search position relative to the remaining text instead of the whole password. It now finds every recent year once, at its index in the password, so a password with more than one recent year can score differently than before (the second year was recorded at the wrong position). Passwords with at most one recent year score as before.

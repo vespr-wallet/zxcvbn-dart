@@ -59,5 +59,14 @@ void main() {
       expect(result.score!.round(), 1);
       expect(double.parse(result.guesses_log10.toStringAsFixed(5)), 3.58984);
     });
+    // Used to throw a RangeError. Upstream zxcvbn.js returns score 0 and 1 guess.
+    test('empty password', () {
+      final result = zxcvbn.evaluate('');
+      expect(result.score, 0);
+      expect(result.guesses, 1);
+      expect(result.guesses_log10, 0);
+      expect(result.sequence, isEmpty);
+      expect(result.feedback.warning, '');
+    });
   });
 }
