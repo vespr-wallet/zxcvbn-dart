@@ -1,3 +1,7 @@
+# Unreleased
+
+- Tooling: CI runs on Dart 3.14.2 (was 3.14.0), the Dart in Flutter 3.50.2. Dev lockfile refresh: transitive `cli_util` 0.6.2 (was 0.6.1). The package is unchanged.
+
 # 1.0.3
 
 - Fixed: `Zxcvbn().evaluate('')` returns a result instead of throwing a `RangeError`: score 0, 1 guess (`guesses_log10` 0), an empty match sequence and the default feedback, as upstream zxcvbn.js does for an empty password. Other passwords score as before.
