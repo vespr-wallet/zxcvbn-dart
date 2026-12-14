@@ -1,6 +1,7 @@
 # Unreleased
 
 - Tooling: CI runs on Dart 3.14.2 (was 3.14.0), the Dart in Flutter 3.50.2. Dev lockfile refresh: transitive `cli_util` 0.6.2 (was 0.6.1). The package is unchanged.
+- Tooling: dev lockfile refresh, `test` 1.34.0 (was 1.33.0) with `test_api` 0.7.16, `test_core` 0.6.22, `shelf_packages_handler` 3.0.3 and `shelf_static` 1.2.1; `node_preamble` is no longer needed. The package is unchanged.
 
 # 1.0.3
 
