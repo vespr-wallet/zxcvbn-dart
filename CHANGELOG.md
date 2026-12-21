@@ -1,5 +1,6 @@
 # Unreleased
 
+- Tooling: dev lockfile refresh, transitive `analyzer` 14.8.0 (was 14.7.0) and `_fe_analyzer_shared` 112.0.0 (was 111.0.0). The package is unchanged.
 - Tooling: CI runs on Dart 3.14.3 (was 3.14.0), the Dart in Flutter 3.50.3. Dev lockfile refresh: transitive `cli_util` 0.6.2 (was 0.6.1) and `http_parser` 4.1.3 (was 4.1.2). The package is unchanged.
 - Tooling: dev lockfile refresh, `test` 1.34.0 (was 1.33.0) with `test_api` 0.7.16, `test_core` 0.6.22, `shelf_packages_handler` 3.0.3 and `shelf_static` 1.2.1; `node_preamble` is no longer needed. The package is unchanged.
 
